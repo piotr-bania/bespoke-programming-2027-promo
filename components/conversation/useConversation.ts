@@ -7,6 +7,7 @@ import {
     type Turn,
 } from "@/types/conversation"
 import { advanceDelay } from "@/animations/Conversation_Variants"
+import { trackConversation } from "@/components/Analytics"
 
 export function useConversation(campaign: Campaign, reduced: boolean) {
     const [turns, setTurns] = useState<Turn[]>([])
@@ -46,6 +47,7 @@ export function useConversation(campaign: Campaign, reduced: boolean) {
     function start() {
         key.current = crypto.randomUUID()
         setTurns([{ node: campaign.nodes[0] }])
+        trackConversation("conversation_started", campaign.id)
     }
     function restart() {
         if (locked.current) return
@@ -110,6 +112,9 @@ export function useConversation(campaign: Campaign, reduced: boolean) {
         }
         answers.current = updated
         setTurns((previous) => [...previous.slice(0, -1), { node, answer }])
+        trackConversation("conversation_step", campaign.id, node.id)
+        if (node.type === "contact")
+            trackConversation("generate_lead", campaign.id)
     }
     return {
         turns,

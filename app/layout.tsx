@@ -3,6 +3,7 @@ import "./globals.scss"
 
 import type { Metadata } from "next"
 
+import Analytics from "@/components/Analytics"
 import Navbar from "@/components/layout/Navbar"
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function Root_Layout({ children }: LayoutProps<"/">) {
             >
                 <Navbar />
                 <main>{children}</main>
+                <Analytics />
             </body>
         </html>
     )
