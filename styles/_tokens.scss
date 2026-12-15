@@ -1,0 +1,76 @@
+// Colors
+$primary: #6526d1;
+$accent: #d02670;
+$background: #07030f;
+$text: #b8b7bd;
+$heading: #fbfafe;
+$white: #ffffff;
+
+$gradient_indigo_faded: linear-gradient(
+    90deg,
+    rgba($primary, 0.95) 0%,
+    rgba($accent, 0.75) 100%
+);
+$gradient_indigo: linear-gradient(90deg, $primary 0%, $accent 100%);
+
+// Fluid fonts
+$paragraph_tiny: clamp(0.79rem, 0.14vi + 0.76rem, 0.88rem);
+$paragraph_small: clamp(0.89rem, 0.32vi + 0.81rem, 1.1rem);
+$paragraph: clamp(1rem, 0.58vi + 0.86rem, 1.38rem);
+$header_6: clamp(1.13rem, 0.91vi + 0.9rem, 1.72rem);
+$header_5: clamp(1.27rem, 1.36vi + 0.93rem, 2.15rem);
+$header_4: clamp(1.42rem, 1.94vi + 0.94rem, 2.69rem);
+$header_3: clamp(1.6rem, 2.7vi + 0.93rem, 3.36rem);
+$header_2: clamp(1.8rem, 3.68vi + 0.88rem, 4.2rem);
+$header_1: clamp(2.03rem, 4.95vi + 0.79rem, 5.25rem);
+
+// Fluid space
+$small: clamp(1.13rem, calc(1.04rem + 0.41vw), 1.5rem);
+$medium: clamp(1.69rem, calc(1.57rem + 0.61vw), 2.25rem);
+$large: clamp(2.25rem, calc(2.09rem + 0.81vw), 3rem);
+
+// Color utilities
+.primary {
+    color: $primary;
+}
+
+.accent {
+    color: $accent;
+}
+
+.background {
+    color: $background;
+}
+
+.text {
+    color: $text;
+}
+
+.heading {
+    color: $heading;
+}
+
+.white {
+    color: $white;
+}
+
+.gradient_indigo {
+    background: $gradient_indigo;
+}
+
+.gradient_indigo_faded {
+    background: $gradient_indigo_faded;
+}
+
+// Spacing utilities
+.large {
+    padding: $large;
+}
+
+.medium {
+    padding: $medium;
+}
+
+.small {
+    padding: $small;
+}

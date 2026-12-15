@@ -1,0 +1,145 @@
+@use "./tokens" as *;
+
+// Typography variables
+@font-face {
+    font-family: "ContraltoBig Bold";
+    src: url("../public/fonts/ContraltoBig_Bold.woff");
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../public/fonts/Proxima_Nova.otf");
+}
+
+@font-face {
+    font-family: "Proxima Nova Light";
+    src: url("../public/fonts/Proxima_Nova_Light.otf");
+}
+
+// Font families
+$heading_font: "ContraltoBig Bold", sans-serif;
+$paragraph_font: "Proxima Nova Light", sans-serif;
+$button_font: "Proxima Nova Light", sans-serif;
+
+// Font weights
+$font_regular: 400;
+$font_medium: 500;
+$font_bold: 700;
+
+// Defaults
+html,
+body {
+    font-family: $paragraph_font;
+    font-weight: $font_regular;
+    background: $background;
+    color: $text;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading), ui-sans-serif, system-ui;
+}
+
+// Typography styles
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $heading;
+    font-family: $heading_font;
+    font-weight: $font_bold;
+    line-height: 1.05;
+    padding: 0;
+    margin: 0;
+}
+
+// Typography utilities
+.gradient_indigo_text {
+    padding-block: 0.2em;
+    background-image: $gradient_indigo;
+    background-clip: text;
+    color: transparent;
+}
+
+h1 {
+    font-size: $header_1;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: $header_2;
+}
+
+h3 {
+    font-size: $header_3;
+}
+
+h4 {
+    font-size: $header_4;
+}
+
+h5 {
+    font-size: $header_5;
+}
+
+h6 {
+    font-size: $header_6;
+}
+
+p {
+    font-family: $paragraph_font;
+    font-size: $paragraph;
+    color: $text;
+    margin: 0;
+}
+
+a {
+    font-family: $button_font;
+    font-size: $paragraph;
+    color: $white;
+    line-height: 1;
+    text-decoration: underline $accent 2px;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        text-decoration: underline $primary 2px;
+    }
+
+    &:focus {
+        color: $white;
+        opacity: 1;
+    }
+}
+
+.heading_font {
+    font-family: $heading_font;
+    font-weight: $font_bold;
+}
+
+.paragraph_font {
+    font-family: $paragraph_font;
+    font-weight: $font_regular;
+}
+
+.button_font {
+    font-family: $button_font;
+    font-weight: $font_regular;
+}
+
+.paragraph {
+    font-size: $paragraph;
+}
+
+.paragraph_small {
+    font-size: $paragraph_small;
+}
+
+.paragraph_tiny {
+    font-size: $paragraph_tiny;
+}

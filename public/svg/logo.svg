@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503.75 781">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d02670;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-4 {
+        isolation: isolate;
+      }
+
+      .cls-5 {
+        mix-blend-mode: screen;
+      }
+
+      .cls-2 {
+        fill: #ad3ffc;
+      }
+
+      .cls-3 {
+        fill: #8a3ffc;
+      }
+    </style>
+  </defs>
+  <g class="cls-4">
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="Layer_1-2" data-name="Layer 1">
+        <g class="cls-5">
+          <path class="cls-3" d="m208.92,2.93c37.1-3.91,101.53-3.91,137.65,0l-208.92,775.14c-37.1,3.91-101.53,3.91-137.65,0L208.92,2.93Z"/>
+          <path class="cls-1" d="m152.3,697.04c-3.9-45.88-3.9-91.77,0-137.65l221.61-100.55-221.61-100.55c-3.9-45.88-3.9-91.77,0-137.65l348.52,159.13c3.91,52.72,3.91,105.43,0,157.18l-348.52,160.11h0Z"/>
+          <path class="cls-2" d="m89.82,531.08c-3.9-45.88-3.9-91.77,0-137.65l221.61-100.55-221.61-100.55c-3.9-45.88-3.9-91.77,0-137.65l348.52,159.13c3.91,52.72,3.91,105.44,0,157.18l-348.52,160.11h0Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
