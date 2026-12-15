@@ -7,11 +7,12 @@ import { headingVariantsByLevel } from "@/animations/Text_Variants"
 type HeadingLevel = keyof typeof headingVariantsByLevel
 
 type HeadingsProps = {
+    entrance?: boolean
     className?: string
     [key: string]: ReactNode
 }
 
-const Headings = ({ className, ...rest }: HeadingsProps) => {
+const Headings = ({ className, entrance = true, ...rest }: HeadingsProps) => {
     return (
         <div className={className}>
             {Object.entries(rest).map(([key, text]) => {
@@ -31,7 +32,7 @@ const Headings = ({ className, ...rest }: HeadingsProps) => {
                 return (
                     <Tag
                         key={level}
-                        initial="hidden"
+                        initial={entrance ? "hidden" : false}
                         animate="visible"
                         variants={variant}
                         className={className}
