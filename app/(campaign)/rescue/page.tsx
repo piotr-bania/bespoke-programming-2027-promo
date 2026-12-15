@@ -1,4 +1,4 @@
-import { rescue } from "@/config/campaigns/rescue"
+import { rescue, rescueContent as copy } from "@/config/campaigns/rescue"
 
 import Headings from "@/components/Headings"
 import Paragraph from "@/components/Paragraph"
@@ -10,14 +10,16 @@ export default function Rescue_Page() {
             campaign={rescue}
             headline={
                 <>
-                    The jobs other developers{" "}
-                    <span className="gradient_indigo_text">walk away from</span>
+                    {copy.headline}{" "}
+                    <span className="gradient_indigo_text">
+                        {copy.highlight}
+                    </span>
                     .
                 </>
             }
         >
-            <Paragraph text="Your developer disappeared? Your website stopped working? Your software never got finished?" />
-            <Headings h6="I fix what others leave behind." />
+            <Paragraph text={copy.introduction} />
+            <Headings h6={copy.promise} />
         </Conversation_Engine>
     )
 }

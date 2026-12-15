@@ -1,11 +1,19 @@
 import { createHmac } from "node:crypto"
 import { isIP } from "node:net"
-import { createClient } from "@supabase/supabase-js"
+import { database } from "@/lib/server/database"
 import { after } from "next/server"
 import { validate } from "./validation"
 import { notify } from "./notifications"
 
-const reject = (status: number) => Response.json({ saved: false }, { status })
+const reject = (status: number, diagnostic?: string) =>
+    Response.json(
+        {
+            saved: false,
+            diagnostic:
+                process.env.NODE_ENV === "development" ? diagnostic : undefined,
+        },
+        { status },
+    )
 
 async function readBody(request: Request) {
     const reader = request.body?.getReader()
@@ -42,21 +50,26 @@ export async function POST(request: Request) {
         return reject(403)
     const payload = await readBody(request).catch(() => null)
     const enquiry = validate(payload)
-    if (!enquiry) return reject(400)
+    if (!enquiry)
+        return reject(
+            400,
+            payload?.trap
+                ? "The hidden spam check was filled. Refresh and try without autofill."
+                : "Enquiry validation failed. Restart the conversation and check your details.",
+        )
 
-    const {
-        SUPABASE_URL: url,
-        SUPABASE_SERVICE_ROLE_KEY: key,
-        ENQUIRY_IP_HEADER: header,
-    } = process.env
-    if (!url || !key) return reject(503)
-    const ip = header ? request.headers.get(header)?.trim() : null
-    const hash = (value: string) =>
-        createHmac("sha256", key).update(value).digest("hex")
     try {
-        const db = createClient(url, key, {
-            auth: { persistSession: false, autoRefreshToken: false },
-        })
+        const server = database()
+        if (!server)
+            return reject(
+                503,
+                "Supabase is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.",
+            )
+        const { db, key } = server
+        const header = process.env.ENQUIRY_IP_HEADER
+        const ip = header ? request.headers.get(header)?.trim() : null
+        const hash = (value: string) =>
+            createHmac("sha256", key).update(value).digest("hex")
         const { data, error } = await db.rpc("save_enquiry", {
             p_id: enquiry.id,
             p_campaign: enquiry.campaign,

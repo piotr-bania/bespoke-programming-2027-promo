@@ -25,7 +25,7 @@ export default function Conversation_Input({
                 if (node.type === "contact") {
                     select(
                         { name: field("name"), email: field("email") },
-                        field("company_fax"),
+                        field("extra_field"),
                     )
                 } else {
                     const website = field("website")
@@ -62,7 +62,8 @@ export default function Conversation_Input({
                     </label>
                     <input
                         className="conversation_trap"
-                        name="company_fax"
+                        name="extra_field"
+                        hidden
                         aria-hidden="true"
                         tabIndex={-1}
                         autoComplete="off"

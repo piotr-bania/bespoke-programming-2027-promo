@@ -1,31 +1,29 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
+import { rescueContent as copy, rescue } from "@/config/campaigns/rescue"
 
 export const metadata: Metadata = {
-    title: "Software Rescue",
+    title: copy.title,
 
-    description:
-        "Your developer disappeared? Your website stopped working? Your software never got finished? I fix what others leave behind. Free consultation. No obligation.",
+    description: copy.description,
 
     alternates: {
-        canonical: "/rescue",
+        canonical: copy.path,
     },
 
     openGraph: {
         type: "website",
         locale: "en_GB",
-        siteName: "Bespoke Programming",
-        url: "/rescue",
-        title: "The jobs other developers walk away from.",
-        description:
-            "Broken websites. Abandoned projects. Unfinished software. I fix what others leave behind.",
+        siteName: rescue.notifications.brand,
+        url: copy.path,
+        title: copy.socialTitle,
+        description: copy.socialDescription,
     },
 
     twitter: {
         card: "summary",
-        title: "The jobs other developers walk away from.",
-        description:
-            "I fix what others leave behind. Free consultation. No obligation.",
+        title: copy.socialTitle,
+        description: copy.shortDescription,
     },
 }
 

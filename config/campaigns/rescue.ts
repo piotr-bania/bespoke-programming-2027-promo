@@ -1,9 +1,39 @@
 import type { Campaign } from "@/types/conversation"
 
+const headline = "The jobs other developers"
+const highlight = "walk away from"
+const introduction =
+    "Your developer disappeared? Your website stopped working? Your software never got finished?"
+const promise = "I fix what others leave behind."
+const reassurance = "Free consultation. No obligation."
+
+export const rescueContent = {
+    headline,
+    highlight,
+    introduction,
+    promise,
+    title: "Software Rescue",
+    path: "/rescue",
+    socialTitle: `${headline} ${highlight}.`,
+    description: [introduction, promise, reassurance].join(" "),
+    socialDescription:
+        "Broken websites. Abandoned projects. Unfinished software. " + promise,
+    shortDescription: promise + " " + reassurance,
+}
+
 export const rescue: Campaign = {
     id: "rescue",
     trigger: "Tell me what happened",
-    reassurance: "Free consultation. No obligation.",
+    reassurance,
+    notifications: {
+        subject: "New software rescue enquiry",
+        confirmationSubject: "I’ve received your software rescue enquiry",
+        confirmationMessage:
+            "Thank you for getting in touch. I’ll review what happened and reply personally. If you have more details to share, just reply to this email.",
+        replyTo: "piotr@bespokeprogramming.net",
+        brand: "Bespoke Programming",
+        signature: "Piotr",
+    },
     nodes: [
         {
             id: "problem",

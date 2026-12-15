@@ -69,7 +69,7 @@ export function validate(value: unknown) {
                         Object.keys(data.answers).length
                 )
                     return
-                return { ...data, answers, email }
+                return { ...data, answers, email, config: campaign }
         }
         node = nextNode(campaign, node, answers)
     }

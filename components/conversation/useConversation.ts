@@ -82,7 +82,8 @@ export function useConversation(campaign: Campaign, reduced: boolean) {
                     }),
                     signal: AbortSignal.timeout(15000),
                 })
-                if (!response.ok || (await response.json()).saved !== true) {
+                const result = await response.json()
+                if (!response.ok || result.saved !== true) {
                     const message =
                         response.status === 429
                             ? "Too many attempts. Please try again later."
@@ -92,7 +93,8 @@ export function useConversation(campaign: Campaign, reduced: boolean) {
                                 ? "An earlier request used different details. Please restart to send a new enquiry."
                                 : ""
                     setError(
-                        message ||
+                        result.diagnostic ||
+                            message ||
                             "We couldn’t confirm your enquiry. Please try again.",
                     )
                     locked.current = false

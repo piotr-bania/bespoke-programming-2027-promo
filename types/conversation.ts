@@ -24,6 +24,14 @@ export type Campaign = {
     id: string
     trigger: string
     reassurance: string
+    notifications: {
+        subject: string
+        confirmationSubject: string
+        confirmationMessage: string
+        replyTo: string
+        brand: string
+        signature: string
+    }
     nodes: ConversationNode[]
 }
 
