@@ -1,5 +1,6 @@
 import "server-only"
-import { Resend } from "resend"
+import { Webhook } from "standardwebhooks"
+import { z } from "zod"
 
 type Email = {
     to: string | undefined
@@ -13,22 +14,37 @@ export async function sendEmail(message: Email, idempotencyKey: string) {
     const key = process.env.RESEND_API_KEY
     const from = process.env.RESEND_FROM_EMAIL || process.env.ENQUIRY_FROM
     if (!key || !from || !message.to) return { status: "unconfigured" } as const
-    const { data, error } = await new Resend(key).emails.send(
-        { ...message, to: message.to, from },
-        { idempotencyKey, signal: AbortSignal.timeout(8000) },
-    )
-    if (error || !data?.id) return { status: "failed" } as const
-    return { status: "accepted", id: data.id } as const
+    const { replyTo, ...content } = message
+    try {
+        const response = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${key}`,
+                "Content-Type": "application/json",
+                "Idempotency-Key": idempotencyKey,
+            },
+            body: JSON.stringify({ ...content, from, reply_to: replyTo }),
+            signal: AbortSignal.timeout(8000),
+        })
+        if (!response.ok) return { status: "failed" } as const
+        const { id } = await response.json()
+        if (typeof id !== "string" || !id) return { status: "failed" } as const
+        return { status: "accepted", id } as const
+    } catch {
+        return { status: "failed" } as const
+    }
 }
 
+const eventSchema = z.object({
+    type: z.string(),
+    data: z.object({ email_id: z.string().min(1).optional() }),
+})
+
 export function verifyEvent(payload: string, headers: Headers, secret: string) {
-    return new Resend(process.env.RESEND_API_KEY).webhooks.verify({
-        payload,
-        webhookSecret: secret,
-        headers: {
-            id: headers.get("svix-id") ?? "",
-            timestamp: headers.get("svix-timestamp") ?? "",
-            signature: headers.get("svix-signature") ?? "",
-        },
+    const event = new Webhook(secret).verify(payload, {
+        "webhook-id": headers.get("svix-id") ?? "",
+        "webhook-timestamp": headers.get("svix-timestamp") ?? "",
+        "webhook-signature": headers.get("svix-signature") ?? "",
     })
+    return eventSchema.parse(event)
 }

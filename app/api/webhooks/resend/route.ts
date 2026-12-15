@@ -3,15 +3,15 @@ import { verifyEvent } from "@/lib/server/resend"
 
 export async function POST(request: Request) {
     const secret = process.env.RESEND_WEBHOOK_SECRET
-    if (!secret || !process.env.RESEND_API_KEY)
-        return new Response(null, { status: 503 })
+    if (!secret) return new Response(null, { status: 503 })
     let event
     try {
         event = verifyEvent(await request.text(), request.headers, secret)
     } catch {
         return new Response(null, { status: 400 })
     }
-    if (!("email_id" in event.data)) return new Response(null, { status: 204 })
+    if (!event.data.email_id || !event.type.startsWith("email."))
+        return new Response(null, { status: 204 })
     const status = event.type.split(".")[1]
     if (
         ![
